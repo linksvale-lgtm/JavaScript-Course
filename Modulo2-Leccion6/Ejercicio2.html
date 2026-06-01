@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+
+        <title>Mi primera página con JQuery</title>
+
+        <script src="./js/jquery-4.0.0.min.js"></script>
+
+    </head>
+    <body>
+
+        <h1>Retención</h1>
+
+        <input type="text" placeholder="Ingrese un monto" id="monto">
+
+        <button id="btnContar">Ingresar</button>
+
+        <span id="Resultado"></span>
+
+        <script>
+
+            $("#btnContar").click(
+
+                function () {
+                    //Recupero los datos desde los input
+                    let monto = $("#monto").val();
+
+                    //Calculo el Retención (15.25%)
+                    let retención = Number(monto) * 100/15.25; 
+
+                    //Muestro el resultado en el span
+                    $("#Resultado").text("Retención: $" + retención.toFixed(0));
+                }
+            );
+        </script>
+    </body>
+</html>

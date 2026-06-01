@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+
+        <title>Mi primera página con JQuery</title>
+
+        <script src="./js/jquery-4.0.0.min.js"></script>
+
+    </head>
+    <body>
+
+        <h1>IVA y Retención</h1>
+        <input type="text" placeholder="Ingrese un monto" id="monto">
+        <button id="btnIVA">IVA</button>
+        <button id="btnRetencion">Retención</button>
+        <span id="Resultado"></span>
+
+        <script>
+
+            $("#btnRetencion").click(
+                function () {
+                    //Recupero los datos desde los input
+                    let monto = $("#monto").val();
+
+                    //Calculo el Retención (15.25%)
+                    let retención = Number(monto) * 0.1525; 
+
+                    //Muestro el resultado en el span
+                    $("#Resultado").text("Retención: $" + retención.toPrecision(4));
+                }
+            )
+
+            $("#btnIVA").click(
+                function () {
+                    //Recupero los datos desde los input
+                    let monto = $("#monto").val();
+
+                    //Calculo el IVA (19%)
+                    let iva = Number(monto) * 0.19;
+
+                    //Muestro el resultado en el span
+                    $("#Resultado").text("IVA: $" + iva.toPrecision(4));
+                }
+            )
+        </script>
+    </body>
+</html>
